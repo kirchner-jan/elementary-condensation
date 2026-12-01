@@ -10,3 +10,6 @@ anthropic
 
 # Blog figures only
 matplotlib
+
+# blog/render_essay.py only
+markdown

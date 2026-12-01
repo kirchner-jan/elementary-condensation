@@ -46,11 +46,15 @@ pipeline/
   tinystories_autointerp.py           neuron-explainer-style auto-interpretability scoring of features
   gpt2_autointerp.py                  the same for GPT-2 features
 explorers/
+  condensation_explorer_intro.py      interactive HTML page: undergraduate-level filing-cabinet introduction
+  condensation_explorer_llm.py        interactive HTML page: the toy language model result
   condensation_explorer_v2.py         interactive HTML page: 8-variable hierarchy, closed-form gap formula
   condensation_explorer_tinystories.py  interactive HTML page for the TinyStories results
 blog/
   blog_data.json                      every number used in the write-up
   blog_figures.py, blog_schematics.py regenerate the figures into blog/figs/
+  figs/                               the rendered figures and schematics (PNG)
+  render_essay.py                     markdown → styled HTML for the essay, walkthrough and blog notes
   essay_elementary_condensation.md    essay draft
   blog_work_package.md, blog_schematics.md
 docs/
@@ -119,10 +123,16 @@ python pipeline/gpt2_autointerp.py --top-m 8
 **Interactive explorer and figures**
 
 ```bash
+python explorers/condensation_explorer_intro.py --out intro.html
+python explorers/condensation_explorer_llm.py --out llm.html
 python explorers/condensation_explorer_v2.py --out explorer.html
 python explorers/condensation_explorer_tinystories.py --out tinystories.html
 python blog/blog_figures.py && python blog/blog_schematics.py
+python blog/render_essay.py --out-dir .        # essay.html, pipeline.html, blog_wp.html, schematics_spec.html
 ```
+
+The intro, toy-model and TinyStories pages link to each other as `intro.html`,
+`llm.html` and `tinystories.html`, so write them to one folder under those names.
 
 ## Notes
 
