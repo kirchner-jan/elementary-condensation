@@ -1,0 +1,115 @@
+{
+  "_comment": "All data for the Elementary Condensation blog post figures. Regenerate by re-running superposition_toy.py, threshold_sweep.py, gpt2_condensation.py and pasting the agg values.",
+
+  "chi_vs_rate": {
+    "toy": {
+      "_note": "7 known factors @ p=15% in R^6, M=4, rel-tau",
+      "rates": [0.5, 1, 2, 3, 5, 7, 10, 12, 15, 18, 20, 25, 30, 40, 50],
+      "sae":  [0.00, -0.03, -0.11, -0.34, -0.52, -0.74, -1.37, -1.89, -3.22, -2.00, -1.74, -1.82, -0.28, 0.80, 1.34],
+      "pca":  [0.00, -0.09, -0.28, -0.27, -0.44, -0.74, -1.34, -1.01, -0.50, -0.37, -0.25, -1.46, -0.66, 0.14, 0.19],
+      "rand": [-0.02, -0.12, -0.17, -0.26, -0.47, -0.70, -0.69, -0.81, -0.63, -0.36, -0.03, -0.06, 0.25, -0.41, -0.38],
+      "oracle": -3.74,
+      "true_rate": 15
+    },
+    "tinystories": {
+      "_note": "4L/d=256 LM, 50k 8-word sentence openings, M=4, rel-tau",
+      "rates": [0.5, 1, 2, 3, 5, 7, 10, 12, 15, 18, 20, 25, 30, 40, 50],
+      "sae":  [0.01, -0.20, -0.38, -0.24, -0.38, -0.22, 0.52, 0.73, 0.90, 1.17, 1.18, 1.51, 1.62, 1.88, 2.10],
+      "pca":  [0.03, -0.02, 0.04, 0.17, 0.20, 0.52, 0.53, 0.68, 0.78, 1.04, 1.23, 1.59, 1.78, 1.82, 1.96],
+      "rand": [0.06, 0.01, -0.12, -0.15, -0.12, 0.20, 0.50, 0.60, 0.93, 1.20, 1.25, 1.57, 1.69, 1.88, 2.21]
+    },
+    "gpt2_arithmetic": {
+      "_note": "GPT-2-small layer-8 @ '=', 2-digit addition (sum<100). Null — likely because GPT-2-small can't do the task; recovery shows random > sae on carry alignment. See §8.18d.",
+      "rates": [0.5, 1, 2, 3, 5, 10, 20],
+      "sae":  [0.065, 0.106, 0.146, 0.221, 0.230, 0.298, 0.951],
+      "pca":  [0.093, 0.125, 0.264, 0.298, 0.461, 0.555, 0.766],
+      "rand": [0.054, 0.114, 0.186, 0.228, 0.290, 0.112, 0.228]
+    },
+    "gpt2_templated": {
+      "_note": "GPT-2-small layer-6, 10^4 templated sentences (4 independent single-slot factors, N=11). Negative control: optimal filing IS trivial.",
+      "rates": [0.5, 1, 2, 3, 5, 10, 20],
+      "sae":  [0.114, 0.115, 0.200, 0.230, 0.208, 0.017, 0.707],
+      "pca":  [0.102, 0.104, 0.188, 0.210, 0.272, 0.200, 0.475],
+      "rand": [0.114, 0.065, 0.182, 0.180, 0.197, 0.117, 0.413]
+    },
+    "gpt2_induction": {
+      "_note": "GPT-2-small layer-5, AB...A->B induction, 50-word pool, N=7, M=4. PCA WINS — 50-way categorical at fixed M favours coarse cuts over one-hots. Model does the task (75% acc).",
+      "rates": [0.5, 1, 2, 3, 5, 10, 20],
+      "sae":  [0.030, 0.008, -0.080, -0.060, -0.069, 0.093, 0.268],
+      "pca":  [0.032, 0.008, -0.077, -0.068, -0.128, -0.208, -0.421],
+      "rand": [0.029, 0.015, -0.068, -0.036, -0.083, -0.057, -0.072]
+    },
+    "gpt2_arithmetic": {
+      "_note": "GPT-2-small layer-8, 2-digit addition, N=8. NULL — model can't do the task (c1 acc 0.7%, predicts ' 1' 62% regardless).",
+      "rates": [0.5, 1, 2, 3, 5, 10, 20],
+      "sae":  [0.065, 0.106, 0.146, 0.221, 0.230, 0.298, 0.951],
+      "pca":  [0.093, 0.125, 0.264, 0.298, 0.461, 0.555, 0.766],
+      "rand": [0.054, 0.114, 0.186, 0.228, 0.290, 0.112, 0.228]
+    },
+    "gpt2_ts": {
+      "_note": "GPT-2-small layer-6, 100k 12-token TinyStories sentence-aligned windows; 1 SAE seed. SAE wins; only method below trivial. argmin at 1%.",
+      "rates": [0.5, 1, 2, 3, 5, 10, 20],
+      "sae":  [-0.153, -0.177, -0.103, 0.061, 0.191, 0.527, 1.351],
+      "pca":  [0.011, 0.049, 0.135, 0.250, 0.387, 0.633, 1.014],
+      "rand": [0.049, -0.029, 0.228, 0.344, 0.567, 0.934, 1.323]
+    },
+    "gpt2": {
+      "_note": "GPT-2-small layer-6, 100k 12-token OpenWebText windows; sae = best of 3 seeds (sae2). All argmin at 0.5%; curves still monotone — true minima below 0.5%, but at that point all methods are within 0.08 bits.",
+      "rates": [0.5, 1, 2, 3, 5, 10, 20],
+      "sae":  [0.158, 0.290, 0.358, 0.378, 0.704, 0.888, 1.915],
+      "sae_seeds": {
+        "sae0": [0.166, 0.278, 0.362, 0.565, 0.832, 1.207, 1.927],
+        "sae1": [0.171, 0.233, 0.367, 0.429, 0.678, 1.171, 1.855],
+        "sae2": [0.158, 0.290, 0.358, 0.378, 0.704, 0.888, 1.915]
+      },
+      "pca":  [0.093, 0.220, 0.369, 0.443, 0.700, 1.015, 1.515],
+      "rand": [0.131, 0.288, 0.478, 0.574, 0.721, 1.048, 1.676]
+    }
+  },
+
+  "toy_recovery": {
+    "_note": "max |corr| of each method's best-aligned feature with each true factor",
+    "scopes": ["{1..8}", "{1..4}", "{5..8}", "{1,2}", "{3,4}", "{5,6}", "{7,8}"],
+    "sae_l1": [0.95, 0.93, 0.93, 0.95, 0.90, 0.93, 0.37],
+    "pca":    [0.61, 0.56, 0.68, 0.56, 0.62, 0.56, 0.70],
+    "random": [0.35, 0.48, 0.74, 0.69, 0.53, 0.78, 0.57]
+  },
+
+  "toy_scope_recovery": {
+    "_note": "of 7 best-aligned features, how many tagged at the exact true scope (rate=15%, rel-tau)",
+    "sae_l1": 6, "pca": 5, "random": 2, "max": 7
+  },
+
+  "tag_size_hist": {
+    "_note": "TinyStories, full feature set, median binarize, rel-tau",
+    "sizes": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    "sae":  [114, 201, 78, 51, 17, 16, 12, 15, 8],
+    "pca":  [0, 156, 76, 8, 6, 5, 3, 2, 0],
+    "ica":  [0, 54, 86, 32, 15, 12, 18, 25, 14],
+    "rand": [0, 158, 90, 3, 3, 1, 1, 0, 0]
+  },
+
+  "autointerp": {
+    "_note": "TinyStories big model, top-8 features, neuron-explainer balanced accuracy",
+    "sae":  {"mean_bal_acc": 0.62, "mean_mi": 0.18,
+             "best": {"k": 227, "acc": 0.95,
+                      "expl": "detects 'once upon a time there was a' at the opening"}},
+    "pca":  {"mean_bal_acc": 0.55, "mean_mi": 0.05},
+    "ica":  {"mean_bal_acc": 0.52, "mean_mi": 0.03},
+    "rand": {"mean_bal_acc": 0.52, "mean_mi": 0.04}
+  },
+
+  "topic_model_scores": {
+    "_note": "the §3/§4 toy LM example — exact bits",
+    "subsets": ["{1}", "{2}", "{3}", "{1,2}", "{1,3}", "{2,3}", "{1,2,3}"],
+    "H_XA":   [2, 2, 2, 3, 3, 3, 4],
+    "trivial": [2, 2, 2, 4, 4, 4, 6],
+    "oracle":  [2, 2, 2, 3, 3, 3, 4],
+    "misfiled":[2, 2, 2, 4, 4, 3, 5]
+  },
+
+  "colors": {
+    "sae": "#1f77b4", "pca": "#d62728", "ica": "#9467bd",
+    "rand": "#7f7f7f", "oracle": "#2ca02c", "trivial": "#888888"
+  }
+}

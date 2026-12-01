@@ -1,0 +1,12 @@
+# Core pipeline
+numpy
+torch>=2.0
+scikit-learn        # FastICA baseline
+datasets            # TinyStories / OpenWebText loaders
+transformers        # GPT-2 experiments
+
+# Auto-interpretability scripts only (needs ANTHROPIC_API_KEY)
+anthropic
+
+# Blog figures only
+matplotlib
